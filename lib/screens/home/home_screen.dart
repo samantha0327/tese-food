@@ -6,6 +6,7 @@ import '../../screens/settings/accessibility_screen.dart';
 import '../../screens/menu/menu_screen.dart';
 import '../../screens/order/cart_screen.dart';
 import '../../screens/order/order_tracking_screen.dart';
+import '../../screens/notifications/notifications_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -259,7 +260,11 @@ class HomeScreen extends StatelessWidget {
         color: access.highContrast
             ? const Color(0xFFCE93D8)
             : const Color(0xFF6A1E55),
-        onTap: () {},
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const MenuScreen()),
+          );
+        },
       ),
       _MenuOption(
         icon: Icons.notifications_outlined,
@@ -267,7 +272,12 @@ class HomeScreen extends StatelessWidget {
         color: access.highContrast
             ? const Color(0xFFFFB74D)
             : const Color(0xFFE65100),
-        onTap: () {},
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+                builder: (_) => const NotificationsScreen()),
+          );
+        },
       ),
     ];
 

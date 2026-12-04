@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'theme/app_theme.dart';
 import 'providers/accessibility_provider.dart';
 import 'providers/cart_provider.dart';
+import 'providers/admin_provider.dart';
 import 'screens/auth/login_screen.dart';
 
 void main() {
@@ -18,6 +19,7 @@ class TeseApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AccessibilityProvider()),
         ChangeNotifierProvider(create: (_) => CartProvider()),
+        ChangeNotifierProvider(create: (_) => AdminProvider()),
       ],
       child: Consumer<AccessibilityProvider>(
         builder: (context, access, _) {

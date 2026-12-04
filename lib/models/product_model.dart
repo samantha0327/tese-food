@@ -6,7 +6,8 @@ class ProductModel {
   final double price;
   final ProductCategory category;
   final String description;
-  final String emoji; // ícono visual del producto
+  final String emoji;
+  final bool isAvailable;
 
   const ProductModel({
     required this.id,
@@ -15,7 +16,28 @@ class ProductModel {
     required this.category,
     required this.description,
     required this.emoji,
+    this.isAvailable = true,
   });
+
+  ProductModel copyWith({
+    String? id,
+    String? name,
+    double? price,
+    ProductCategory? category,
+    String? description,
+    String? emoji,
+    bool? isAvailable,
+  }) {
+    return ProductModel(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      price: price ?? this.price,
+      category: category ?? this.category,
+      description: description ?? this.description,
+      emoji: emoji ?? this.emoji,
+      isAvailable: isAvailable ?? this.isAvailable,
+    );
+  }
 
   String get categoryLabel {
     switch (category) {
@@ -34,131 +56,21 @@ class ProductModel {
 /// Catálogo de productos de la Cafetería TESE
 class ProductCatalog {
   static const List<ProductModel> all = [
-    // ── Bebidas ────────────────────────────────────────────────────────
-    ProductModel(
-      id: 'b1',
-      name: 'Café americano',
-      price: 25,
-      category: ProductCategory.bebidas,
-      description: 'Café negro recién preparado',
-      emoji: '☕',
-    ),
-    ProductModel(
-      id: 'b2',
-      name: 'Latte',
-      price: 35,
-      category: ProductCategory.bebidas,
-      description: 'Espresso con leche vaporizada',
-      emoji: '🥛',
-    ),
-    ProductModel(
-      id: 'b3',
-      name: 'Capuchino',
-      price: 35,
-      category: ProductCategory.bebidas,
-      description: 'Espresso con espuma de leche',
-      emoji: '☕',
-    ),
-    ProductModel(
-      id: 'b4',
-      name: 'Té verde',
-      price: 20,
-      category: ProductCategory.bebidas,
-      description: 'Té verde natural caliente o frío',
-      emoji: '🍵',
-    ),
-    ProductModel(
-      id: 'b5',
-      name: 'Jugo de naranja',
-      price: 25,
-      category: ProductCategory.bebidas,
-      description: 'Jugo natural exprimido',
-      emoji: '🍊',
-    ),
-    ProductModel(
-      id: 'b6',
-      name: 'Agua mineral',
-      price: 15,
-      category: ProductCategory.bebidas,
-      description: 'Agua mineralizada fría',
-      emoji: '💧',
-    ),
-
-    // ── Alimentos ──────────────────────────────────────────────────────
-    ProductModel(
-      id: 'a1',
-      name: 'Panini',
-      price: 45,
-      category: ProductCategory.alimentos,
-      description: 'Pan tostado con jamón y queso',
-      emoji: '🥪',
-    ),
-    ProductModel(
-      id: 'a2',
-      name: 'Ensalada',
-      price: 40,
-      category: ProductCategory.alimentos,
-      description: 'Ensalada fresca con aderezo',
-      emoji: '🥗',
-    ),
-    ProductModel(
-      id: 'a3',
-      name: 'Quesadilla',
-      price: 35,
-      category: ProductCategory.alimentos,
-      description: 'Tortilla con queso derretido',
-      emoji: '🫓',
-    ),
-    ProductModel(
-      id: 'a4',
-      name: 'Hotcakes',
-      price: 40,
-      category: ProductCategory.alimentos,
-      description: 'Tres hotcakes con miel y mantequilla',
-      emoji: '🥞',
-    ),
-    ProductModel(
-      id: 'a5',
-      name: 'Sándwich',
-      price: 38,
-      category: ProductCategory.alimentos,
-      description: 'Sándwich de pavo con vegetales',
-      emoji: '🥙',
-    ),
-
-    // ── Extras ─────────────────────────────────────────────────────────
-    ProductModel(
-      id: 'e1',
-      name: 'Muffin de chocolate',
-      price: 22,
-      category: ProductCategory.extras,
-      description: 'Muffin esponjoso con chispas de chocolate',
-      emoji: '🧁',
-    ),
-    ProductModel(
-      id: 'e2',
-      name: 'Dona glaseada',
-      price: 18,
-      category: ProductCategory.extras,
-      description: 'Dona suave con glaseado de azúcar',
-      emoji: '🍩',
-    ),
-    ProductModel(
-      id: 'e3',
-      name: 'Galletas',
-      price: 15,
-      category: ProductCategory.extras,
-      description: 'Paquete de galletas surtidas',
-      emoji: '🍪',
-    ),
-    ProductModel(
-      id: 'e4',
-      name: 'Fruta picada',
-      price: 25,
-      category: ProductCategory.extras,
-      description: 'Mezcla de frutas de temporada',
-      emoji: '🍓',
-    ),
+    ProductModel(id: 'b1', name: 'Café americano', price: 25, category: ProductCategory.bebidas, description: 'Café negro recién preparado', emoji: '☕'),
+    ProductModel(id: 'b2', name: 'Latte', price: 35, category: ProductCategory.bebidas, description: 'Espresso con leche vaporizada', emoji: '🥛'),
+    ProductModel(id: 'b3', name: 'Capuchino', price: 35, category: ProductCategory.bebidas, description: 'Espresso con espuma de leche', emoji: '☕'),
+    ProductModel(id: 'b4', name: 'Té verde', price: 20, category: ProductCategory.bebidas, description: 'Té verde natural caliente o frío', emoji: '🍵'),
+    ProductModel(id: 'b5', name: 'Jugo de naranja', price: 25, category: ProductCategory.bebidas, description: 'Jugo natural exprimido', emoji: '🍊'),
+    ProductModel(id: 'b6', name: 'Agua mineral', price: 15, category: ProductCategory.bebidas, description: 'Agua mineralizada fría', emoji: '💧'),
+    ProductModel(id: 'a1', name: 'Panini', price: 45, category: ProductCategory.alimentos, description: 'Pan tostado con jamón y queso', emoji: '🥪'),
+    ProductModel(id: 'a2', name: 'Ensalada', price: 40, category: ProductCategory.alimentos, description: 'Ensalada fresca con aderezo', emoji: '🥗'),
+    ProductModel(id: 'a3', name: 'Quesadilla', price: 35, category: ProductCategory.alimentos, description: 'Tortilla con queso derretido', emoji: '🫓'),
+    ProductModel(id: 'a4', name: 'Hotcakes', price: 40, category: ProductCategory.alimentos, description: 'Tres hotcakes con miel y mantequilla', emoji: '🥞'),
+    ProductModel(id: 'a5', name: 'Sándwich', price: 38, category: ProductCategory.alimentos, description: 'Sándwich de pavo con vegetales', emoji: '🥙'),
+    ProductModel(id: 'e1', name: 'Muffin de chocolate', price: 22, category: ProductCategory.extras, description: 'Muffin esponjoso con chispas de chocolate', emoji: '🧁'),
+    ProductModel(id: 'e2', name: 'Dona glaseada', price: 18, category: ProductCategory.extras, description: 'Dona suave con glaseado de azúcar', emoji: '🍩'),
+    ProductModel(id: 'e3', name: 'Galletas', price: 15, category: ProductCategory.extras, description: 'Paquete de galletas surtidas', emoji: '🍪'),
+    ProductModel(id: 'e4', name: 'Fruta picada', price: 25, category: ProductCategory.extras, description: 'Mezcla de frutas de temporada', emoji: '🍓'),
   ];
 
   static List<ProductModel> byCategory(ProductCategory category) =>
@@ -167,10 +79,8 @@ class ProductCatalog {
   static List<ProductModel> search(String query) {
     final q = query.toLowerCase().trim();
     if (q.isEmpty) return all;
-    return all
-        .where((p) =>
-            p.name.toLowerCase().contains(q) ||
-            p.description.toLowerCase().contains(q))
-        .toList();
+    return all.where((p) =>
+        p.name.toLowerCase().contains(q) ||
+        p.description.toLowerCase().contains(q)).toList();
   }
 }
