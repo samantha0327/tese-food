@@ -4,6 +4,7 @@ import '../../providers/accessibility_provider.dart';
 import '../../providers/admin_provider.dart';
 import 'admin_menu_screen.dart';
 import 'admin_settings_screen.dart';
+import '../vendor/vendor_orders_screen.dart';
 import '../auth/login_screen.dart';
 
 class AdminHomeScreen extends StatelessWidget {
@@ -140,6 +141,15 @@ class AdminHomeScreen extends StatelessWidget {
 
   Widget _buildAdminOptions(BuildContext context, AccessibilityProvider access) {
     final options = [
+      _AdminOption(
+        icon: Icons.receipt_long_outlined,
+        label: 'Recepción de pedidos',
+        subtitle: 'Ver y gestionar pedidos activos',
+        color: const Color(0xFFE65100),
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const VendorOrdersScreen()),
+        ),
+      ),
       _AdminOption(
         icon: Icons.restaurant_menu_outlined,
         label: 'Gestión del menú',

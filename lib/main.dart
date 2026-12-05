@@ -4,7 +4,7 @@ import 'theme/app_theme.dart';
 import 'providers/accessibility_provider.dart';
 import 'providers/cart_provider.dart';
 import 'providers/admin_provider.dart';
-import 'screens/auth/login_screen.dart';
+import 'screens/splash_screen.dart';
 
 void main() {
   runApp(const TeseApp());
@@ -35,7 +35,7 @@ class TeseApp extends StatelessWidget {
               );
             },
             theme: AppTheme.theme,
-            home: const LoginScreen(),
+            home: const SplashScreen(),
           );
         },
       ),
